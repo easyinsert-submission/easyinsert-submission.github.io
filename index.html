@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="EasyInsert: A Data-Efficient and Generalizable Insertion Policy">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyInsert: A Data-Efficient and Generalizable Insertion Policy</title>
+
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <!-- <link rel="stylesheet" href="./static/css/fontawesome.all.min.css"> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title">EasyInsert: A Data-Efficient and Generalizable Insertion Policy</h1>
+
+            
+           
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body" style="display: flex; justify-content: center; align-items: center;">
+        <video style="width:100%; height:auto; margin: 0%;" controls muted loading="lazy" autoplay loop playsinline>
+          <!-- <source src="./static/videos/low_res/easyinsert_5_4_18_03.mp4" type="video/mp4"> -->
+          <source src="./static/videos/low_res/easyinsert_full.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    </div>
+  </section>
+
+
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <h2 class="title is-3 has-text-centered">Overview</h2>
+          <div style="display: flex; justify-content: center;">
+            <div style="display: flex; justify-content: center;">
+              
+              <img src="./static/images/Fig1_2_24.png" alt="Abstract image" style="max-width: 100%; height: auto; margin: 10px;">
+            </div>
+          </div>
+          <p style="text-align: justify;">
+            EasyInsert is a highly efficient and generalizable framework for robotic insertion. Trained on only five categories of tasks with just one hour of human teleoperation, EasyInsert demonstrates zero-shot generalization to diverse, unseen pairs. It remains robust even in cluttered environments and under significant initial pose offsets.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <h2 class="title is-3 has-text-centered">EasyInsert Framework</h2>
+          <div class="has-text-centered">
+            <img src="./static/images/method_final_mac.jpg" alt="EasyInsert Framework" class="image is-fullwidth">
+          </div>
+          <p class="content has-text-justified mt-4">
+            Overview of our method: <b>(1) Left: </b>Data collection module: that constructs training dataset with 80% automated and 20% manual data collection, where manual data collection focuses on fine-grained interactions around the socket area and auto-collection scale data in a larger spatial range. <b>(2) Middle:</b> Generalist Policy pretrained from the collected data, predicts relative pose between plug and socket directly from visual inputs. For tasks requiring higher precision, the same data collection module can be reused to perform one-shot finetuning on the target objects. <b>(3) Right:</b> Motivated by human insertion behavior, we design a similar coarse-to-fine execution process for the robot.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 这里是 evaluation 的所有视频  -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <h2 class="title is-3 has-text-centered">Evaluation Videos</h2>
+
+          <p>
+            We trained EasyInsert on five categories of objects and evaluated it on <b>15 unseen insertion tasks</b>. The robotic system consists of a 7-DoF Franka Emika Panda arm, using dual wrist-mounted Intel Realsense 405 RGB cameras for visual perception. 
+            Experimental results demonstrate that EasyInsert exhibits strong generalization capabilities across diverse objects, spatial configurations, and environmental conditions, while maintaining high resistance to perturbations.
+          </p>
+          <h3 class="title is-4 mt-3 has-text-centered">Zero-Shot Videos</h3>
+
+
+          <div class="columns is-multiline is-variable is-2">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/01129_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-01129</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/00417_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-00417</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/00320_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-00320</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/01041_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-01041</p>
+            </div>
+          </div>
+
+          
+          <div class="columns is-multiline is-centered" style="display: flex; justify-content: center;">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/00681_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-00681</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/key_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Key</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/hdmi_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">HDMI</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/typec_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Type-C</p>
+            </div>
+          </div>
+
+          
+          <div class="columns is-multiline is-centered" style="display: flex; justify-content: center;">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/ethernet_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Ethernet</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/doughnut_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Doughnut</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/trapazoid.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Trapezoid</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/rectangle_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Rectangle</p>
+            </div>
+          </div>
+
+
+          
+          <div class="columns is-multiline is-centered" style="display: flex; justify-content: center;">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/rectangle_thin.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Rectangle-Thin</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/stick_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Stick</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/round_1_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Round-1</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/round_2_regular.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Round-2</p>
+            </div>
+          </div>
+          
+
+          
+          <h3 class="title is-4 mt-3 has-text-centered">Zero-Shot(Human Perturbation)</h3>
+
+          
+          <div class="columns is-multiline is-centered" style="display: flex; justify-content: center;">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/typec_pert.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Type-C</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/rectangle_pert.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Rectangle</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/ethernet_pert.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Ethernet</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/00681_pert.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-00681</p>
+            </div>
+          </div> 
+
+          <!-- Row 6 -->
+           
+          <h3 class="title is-4 mt-3 has-text-centered">Zero-Shot(Extreme Pose Deviation)</h3>
+          
+          <div class="columns is-multiline is-centered" style="display: flex; justify-content: center;">
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/typec_deviation.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Type-C</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/rectangle_deviation.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">Rectangle</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/hdmi_deviation.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">HDMI</p>
+            </div>
+            <div class="column is-3">
+              <video style="width:100%; height:auto;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/00681_deviation.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-centered">AutoMate-00681</p>
+            </div>
+
+          </div>          
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <h2 class="title is-3 has-text-centered">Discussions</h2>
+          <!-- comparison -->
+          <h4 class="title is-5 mt-3 has-text-centered">Main Results</h4>
+          <p>
+            Trained on only 5 hours of data, EasyInsert exhibited strong zero-shot generalization across all 15 unseen objects. As shown below, the method achieved success rates of 90% on most tasks, with only two cases showing lower performance of 80%. Remarkably, tested in a much more cluttered environment and with much greater initial pose deviation, EasyInsert's zero-shot success rate outperforms AutoMate's in-domain results, highlighting its strong generalization capability.
+          </p>
+
+          
+          <div class="has-text-centered">
+            <img src="./static/images/net_pdf_2.jpg" style="width: 100%; max-width: 1200px; max-height: none; display: block; margin: 0 auto;">
+          </div>
+
+          
+          
+          <h4 class="title is-5 mt-3 has-text-centered">A Long Uncut Video</h4>
+          <p>
+            Here, we present an unedited video in which EasyInsert successfully performs consecutive object insertions in a zero-shot setting under human perturbation. This demonstrates EasyInsert's strong generalization capability and robustness against external disturbances. 
+          </p>
+          <div class="container is-max-desktop">
+            <div class="hero-body" style="display: flex; justify-content: center; align-items: center;">
+              <video style="width:100%; height:auto; margin: 0%;" controls muted loading="lazy" autoplay loop playsinline>
+                <source src="./static/videos/low_res/one_long_video.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p>We borrowed the page template from <a href="https://nerfies.github.io/"><span class="dnerf">Nerfies</span></a>.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
+
+
